@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>表单组合</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/layuiAdmin/res/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/layuiAdmin/res/adminui/dist/css/admin.css" media="all">
+</head>
+<body>
+
+  <div class="layui-fluid">
+    <div class="layui-card">
+<!--      <div class="layui-card-header">表单组合</div>-->
+      <div class="layui-card-body" style="padding: 15px;">
+        <form class="layui-form" action="" lay-filter="component-form-group">
+          <div class="layui-form-item">
+            <label class="layui-form-label">类别名称</label>
+            <div class="layui-input-block">
+              <input type="text" name="sortName" lay-verify="required" autocomplete="off" placeholder="请输入类别名称 " class="layui-input">
+            </div>
+          </div>
+          <div class="layui-form-item">
+              <label class="layui-form-label">类别选择</label>
+              <div class="layui-input-inline sort">
+                <select name="parentId" id="parentId">
+                    <option value="0">一级类别</option>
+                </select>
+              </div>
+          </div>
+          <div class="layui-form-item layui-layout-admin">
+            <div class="layui-input-block">
+              <div class="layui-footer" style="left: 0;">
+                <button class="layui-btn" lay-submit="" lay-filter="component-form-demo1">立即提交</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    
+  <script src="/layuiAdmin/res/layui/layui.js"></script>
+  <script>
+  layui.config({
+    base: '/layuiAdmin/res/' // 静态资源所在路径
+  }).use(['index', 'form', 'laydate'], function(){
+    var $ = layui.$
+    ,admin = layui.admin
+    ,element = layui.element
+    ,layer = layui.layer
+    ,laydate = layui.laydate
+    ,form = layui.form;
+
+    //接收url请求参数
+    const params = new URLSearchParams(window.location.search);
+    let parentId = params.get("parentId")
+
+    //获取类别信息并进行渲染
+    $.get('/admin/sort/children',function(res){
+        if(res.data){
+            res.data.forEach(item=>{
+                  $('#parentId').append(`
+                        <option value="${item.id}" ${parentId == item.id ? 'selected':''}>
+                            ${item.space}${item.sortName}
+                        </option>`)
+            })
+            let w = $('#parentId').width()
+                $(".sort").width(w + 20)
+        }
+        form.render('select');
+    },'json')
+    
+    form.render(null, 'component-form-group');
+
+    laydate.render({
+      elem: '#LAY-component-form-group-date'
+    });
+    
+    /* 自定义验证规则 */
+    form.verify({
+      title: function(value){
+        if(value.length < 5){
+          return '标题至少得5个字符啊';
+        }
+      }
+      ,pass: [/(.+){6,12}$/, '密码必须6到12位']
+      ,content: function(value){
+        layedit.sync(editIndex);
+      }
+    });
+    
+    /* 事件-指定开关 */
+    form.on('switch(component-form-switchTest)', function(data){
+      layer.msg('开关checked：'+ (this.checked ? 'true' : 'false'), {
+        offset: '6px'
+      });
+      layer.tips('温馨提示：请注意开关状态的文字可以随意定义，而不仅仅是ON|OFF', data.othis)
+    });
+    
+    /* 事件-提交 */
+    form.on('submit(component-form-demo1)', function(data){
+          $.post('/admin/sort/save',data.field,function(res){
+                console.log(res)
+                layer.msg('添加成功',{icon: 6},function(){
+                  // location.href='http://www.baidu.com'
+                  var index = parent.layer.getFrameIndex(window.name);
+                  // 先得到当前 iframe 层的索引
+                  parent.layer.close(index); // 再执行关闭
+                  parent.layui.table.reload('test-table-index')
+                })
+          },'json')
+      return false;
+    });
+  });
+  </script>
+</body>
+</html>

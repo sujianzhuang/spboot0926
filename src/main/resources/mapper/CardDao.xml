@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zz.spboot0926.dao.CardDao">
+  <resultMap id="BaseResultMap" type="com.zz.spboot0926.entity.Card">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="cardNo" jdbcType="VARCHAR" property="cardno" />
+    <result column="issue" jdbcType="VARCHAR" property="issue" />
+    <result column="validDate" jdbcType="VARCHAR" property="validdate" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, cardNo, issue, validDate
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from card
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from card
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.zz.spboot0926.entity.Card" useGeneratedKeys="true">
+    insert into card (cardNo, issue, validDate
+      )
+    values (#{cardno,jdbcType=VARCHAR}, #{issue,jdbcType=VARCHAR}, #{validdate,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.zz.spboot0926.entity.Card" useGeneratedKeys="true">
+    insert into card
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="cardno != null">
+        cardNo,
+      </if>
+      <if test="issue != null">
+        issue,
+      </if>
+      <if test="validdate != null">
+        validDate,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="cardno != null">
+        #{cardno,jdbcType=VARCHAR},
+      </if>
+      <if test="issue != null">
+        #{issue,jdbcType=VARCHAR},
+      </if>
+      <if test="validdate != null">
+        #{validdate,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.zz.spboot0926.entity.Card">
+    update card
+    <set>
+      <if test="cardno != null">
+        cardNo = #{cardno,jdbcType=VARCHAR},
+      </if>
+      <if test="issue != null">
+        issue = #{issue,jdbcType=VARCHAR},
+      </if>
+      <if test="validdate != null">
+        validDate = #{validdate,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.zz.spboot0926.entity.Card">
+    update card
+    set cardNo = #{cardno,jdbcType=VARCHAR},
+      issue = #{issue,jdbcType=VARCHAR},
+      validDate = #{validdate,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>表单组合</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/layuiAdmin/res/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/layuiAdmin/res/adminui/dist/css/admin.css" media="all">
+  <link href="/wangEditor/style.css"rel="stylesheet"/>
+  <script src="/wangEditor/index.js"></script>
+  <style>
+    .showPics::after{content: '';display: block; clear: both;}
+    .showPics li{
+      float: left;
+      width: 180px;
+      height: 150px;
+      margin: 10px;
+      position: relative;
+    }
+    .showPics li img{
+      width: 180px;
+      height: 150px;
+    }
+    .showPics li i{
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: red;
+      font-size: 18px;
+    }
+
+    #editor—wrapper {
+      border: 1px solid #ccc;
+      z-index: 100; /* 按需定义 */
+    }
+    #toolbar-container {
+      border-bottom: 1px solid #ccc;
+    }
+    #editor-container {
+      height: 500px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layui-fluid">
+    <div class="layui-card">
+<!--      <div class="layui-card-header">表单组合</div>-->
+      <div class="layui-card-body" style="padding: 15px;">
+        <form class="layui-form" action="" lay-filter="component-form-group">
+          <div class="layui-form-item">
+            <label class="layui-form-label">标题</label>
+            <div class="layui-input-block">
+              <input type="text" name="title" lay-verify="required" autocomplete="off" placeholder="请输入类别名称 " class="layui-input">
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">来自</label>
+            <div class="layui-input-block">
+              <input type="text" name="comeFrom" autocomplete="off"  class="layui-input">
+            </div>
+          </div>
+<!--          <div class="layui-form-item">-->
+<!--            <label class="layui-form-label">内容</label>-->
+<!--            <div class="layui-input-block">-->
+<!--                  <textarea name="content" class="layui-textarea"></textarea>-->
+<!--            </div>-->
+<!--          </div>-->
+          <div class="layui-form-item">
+              <label class="layui-form-label">类别选择</label>
+              <div class="layui-input-inline sort">
+                <select name="sortId" id="sortId">
+
+                </select>
+              </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">发布时间</label>
+            <div class="layui-input-inline">
+                   <input type="text" name="publicTime" class="layui-input" id="ID-laydate-type-datetime" placeholder="yyyy-MM-dd HH:mm:ss">
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">图片</label>
+            <div class="layui-input-block">
+              <button type="button" class="layui-btn" id="ID-upload-demo-btn">
+                <i class="layui-icon layui-icon-leaf"></i> 单图片上传
+              </button>
+              <div class="showPic">
+                <img src="" alt="" style="max-width: 150px;">
+                <input type="hidden" name="pic">
+              </div>
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">照片</label>
+            <div class="layui-input-block">
+              <button type="button" class="layui-btn layui-bg-purple layui-btn-radius" id="ID-upload-demo-btns">
+                <i class="layui-icon layui-icon-leaf"></i> 多图上传
+              </button>
+              <div class="showPics"></div>
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">详细内容</label>
+            <div class="layui-input-block">
+              <div id="editor—wrapper">
+                <div id="toolbar-container"><!-- 工具栏 --></div>
+                <div id="editor-container"><!-- 编辑器 --></div>
+              </div>
+              <script>
+
+                const { createEditor, createToolbar } = window.wangEditor
+                //创建编辑器   创建工具栏
+
+                const editorConfig = {
+                  placeholder: '请在这里输入内容...',
+                  onChange(editor) {
+                    //得到编辑器内容
+                    const html = editor.getHtml()
+                    // console.log('editor content', html)
+                    // 也可以同步到 <textarea>
+                    // document.querySelector("#content").value = html
+                    // document.querySelector("#tt").innerHTML = html
+                  },
+                  MENU_CONF:{
+                    uploadImage:{
+                      server:'/api/wangeditor' //上传服务器端地址
+                      ,fieldName: 'file',
+                    }
+                  }
+                }
+
+                const editor = createEditor({
+                  selector: '#editor-container',
+                  html: '',
+                  config: editorConfig,
+                  mode: 'default', // or 'simple'
+                })
+
+                const toolbarConfig = {}
+
+                const toolbar = createToolbar({
+                  editor,
+                  selector: '#toolbar-container',
+                  config: toolbarConfig,
+                  mode: 'default', // or 'simple'
+                })
+              </script>
+            </div>
+          </div>
+          <div class="layui-form-item layui-layout-admin">
+            <div class="layui-input-block">
+              <div class="layui-footer" style="left: 0;">
+                <button class="layui-btn" lay-submit="" lay-filter="component-form-demo1">立即提交</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    
+  <script src="/layuiAdmin/res/layui/layui.js"></script>
+  <script>
+  layui.config({
+    base: '/layuiAdmin/res/' // 静态资源所在路径
+  }).use(['index', 'form', 'laydate'], function(){
+    var $ = layui.$
+    ,admin = layui.admin
+    ,element = layui.element
+    ,layer = layui.layer
+    ,laydate = layui.laydate
+    ,form = layui.form
+     ,upload = layui.upload;
+
+    //单图上传开始
+    upload.render({
+      //单击该按钮选择文件上传
+      elem:"#ID-upload-demo-btn",
+      url:'/api/upload', //文件上传地址
+      // size: 1 * 1024, //K
+      // exts:'jpeg|jpg',
+      done:function(res){
+        console.log(res);
+        $(".showPic > img").prop("src",`/uploads/${res.data}`)
+        $("[name=pic]").val(res.data)
+      }
+    })
+    //单图上传结束
+
+    //多图上传
+    //选择多个后，是排着队一个一个上传
+    upload.render({
+      //单击该按钮选择文件上传
+      elem:"#ID-upload-demo-btns",
+      url:'http://localhost/api/upload', //文件上传地址
+      multiple:true,
+      done:function(res){
+        console.log(res);
+        //返回一个添加一个
+        $(".showPics").append(`
+                        <li>
+                            <img src='http://localhost/uploads/${res.data}'>
+                            <i class='layui-icon layui-icon-error' data-filename='${res.data}'></i>
+                        </li>`)
+      }
+    })
+    //多图上传结束
+
+    $(".showPics").on('click','i',function(){
+
+      let fileName = $(this).data('filename')
+      let _this = $(this);
+      $.ajax({
+        type:'post',
+        data:{fileName},
+        url:'/api/fileDel',
+        dataType:'json',
+        success:function(res){
+          if(res.msg == 'success'){
+            _this.parent().remove();
+            alert('删除成功');
+          };
+        }
+      })
+
+    })
+
+    //接收url请求参数
+    const params = new URLSearchParams(window.location.search);
+    let parentId = params.get("parentId")
+
+    //获取类别信息并进行渲染
+    $.get('/admin/sort/children?parentId=1',function(res){
+        if(res.data){
+            res.data.forEach(item=>{
+                  $('#sortId').append(`
+                        <option value="${item.id}" ${parentId == item.id ? 'selected':''}>
+                            ${item.space}${item.sortName}
+                        </option>`)
+            })
+            let w = $('#sortId').width()
+                $(".sort").width(w + 20)
+        }
+        form.render('select');
+    },'json')
+    
+    form.render(null, 'component-form-group');
+
+    // 日期时间选择器
+    laydate.render({
+      elem: '#ID-laydate-type-datetime',
+      type: 'datetime'
+    });
+    
+    /* 自定义验证规则 */
+    form.verify({
+      title: function(value){
+        if(value.length < 5){
+          return '标题至少得5个字符啊';
+        }
+      }
+      ,pass: [/(.+){6,12}$/, '密码必须6到12位']
+      ,content: function(value){
+        layedit.sync(editIndex);
+      }
+    });
+    
+    /* 事件-指定开关 */
+    form.on('switch(component-form-switchTest)', function(data){
+      layer.msg('开关checked：'+ (this.checked ? 'true' : 'false'), {
+        offset: '6px'
+      });
+      layer.tips('温馨提示：请注意开关状态的文字可以随意定义，而不仅仅是ON|OFF', data.othis)
+    });
+    
+    /* 事件-提交 */
+    form.on('submit(component-form-demo1)', function(data){
+      let pics = []
+      $(".showPics i").each(function(){
+        pics.push($(this).data('filename'))
+      })
+      data.field.pics  = pics.length > 0 ? pics.join(','):''
+      data.field.content = editor.getHtml()
+      console.log(data.field)
+
+      $.post('/admin/info/save',data.field,function(res){
+                console.log(res)
+                layer.msg('添加成功',{icon: 6},function(){
+                  // location.href='http://www.baidu.com'
+                  var index = parent.layer.getFrameIndex(window.name);
+                  // 先得到当前 iframe 层的索引
+                  parent.layer.close(index); // 再执行关闭
+                  parent.layui.table.reload('test-table-index')
+                })
+          },'json')
+      return false;
+    });
+  });
+  </script>
+</body>
+</html>

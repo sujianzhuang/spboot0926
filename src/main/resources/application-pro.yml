@@ -1,0 +1,17 @@
+server:
+  port: 88
+logging:
+  config: classpath:logback.xml
+# 配置微服务的地址
+url:
+  # 订单微服务的地址
+  orderUrl: http://localhost:8002
+  orderUrl3: http://localhost:8003
+  orderUrl4: http://localhost:8004
+uploadPath: D:\\upload\\
+my:
+  name: 小明
+  age : 12
+  gender: 男
+  tel : 18970097776
+
